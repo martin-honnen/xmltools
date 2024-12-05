@@ -22,6 +22,8 @@ public:
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV-Unterstützung
 
+	HWND getCurrentHScintilla(int which);
+
 	DECLARE_MESSAGE_MAP()
 public:
 	CString m_xslt30file_selected;

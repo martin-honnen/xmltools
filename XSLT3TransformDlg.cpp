@@ -42,6 +42,9 @@ END_MESSAGE_MAP()
 
 // XSLT3TransformDlg-Meldungshandler
 
+HWND XSLT3TransformDlg::getCurrentHScintilla(int which) {
+	return (which == 0) ? nppData._scintillaMainHandle : nppData._scintillaSecondHandle;
+}
 
 void XSLT3TransformDlg::OnBnClickedBtnXslt3fileselect()
 {
@@ -69,5 +72,22 @@ void XSLT3TransformDlg::OnBnClickedRadioInputNone()
 
 void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 {
-	// TODO: Fügen Sie hier Ihren Handlercode für Benachrichtigungen des Steuerelements ein.
+	this->UpdateData();
+
+	if (this->m_xslt30file_selected.GetLength() <= 0) {
+		Report::_printf_err(L"Cannot continue, missing parameters. Please select a file.");
+		return;
+	}
+
+	int currentEdit;
+	::SendMessage(nppData._nppHandle, NPPM_GETCURRENTSCINTILLA, 0, (LPARAM)&currentEdit);
+	HWND hCurrentEditView = getCurrentHScintilla(currentEdit);
+
+	size_t currentLength = (size_t) ::SendMessage(hCurrentEditView, SCI_GETLENGTH, 0, 0);
+
+	char* data = new char[currentLength + sizeof(char)];
+	if (!data) return;  // allocation error, abort check
+	memset(data, '\0', currentLength + sizeof(char));
+
+	::SendMessage(hCurrentEditView, SCI_GETTEXT, currentLength + sizeof(char), reinterpret_cast<LPARAM>(data));
 }
