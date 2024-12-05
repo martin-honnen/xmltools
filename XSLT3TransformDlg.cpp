@@ -27,7 +27,7 @@ void XSLT3TransformDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	DDX_Text(pDX, IDC_XSLT3FILE_EDIT, m_xslt30file_selected);
-	DDX_Text(pDX, IDC_GROUP_XSLT3_INPUTTYPE, m_input_type);
+	//DDX_Text(pDX, IDC_RADIO_INPUT_XML, m_input_type);
 }
 
 

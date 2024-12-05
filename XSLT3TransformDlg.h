@@ -14,10 +14,15 @@ public:
 	XSLT3TransformDlg(CWnd* pParent = nullptr);   // Standardkonstruktor
 	virtual ~XSLT3TransformDlg();
 
-// Dialogfelddaten
-#ifdef AFX_DESIGN_TIME
+	// Dialog Data
+	  //{{AFX_DATA(CXSLTransformDlg)
 	enum { IDD = IDD_XSLT3DLG };
-#endif
+	int m_input_type;
+	CStringW m_xslt30file_selected;
+
+
+	//}}AFX_DATA
+
 
 	CStringW ShowOpenFileDlg(CStringW filetypes);
 
@@ -28,11 +33,9 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
-	CString m_xslt30file_selected;
 	virtual BOOL OnInitDialog();
 
 	afx_msg void OnBnClickedBtnXslt3fileselect();
-	int m_input_type;
 	afx_msg void OnBnClickedRadioInputXml();
 	afx_msg void OnBnClickedRadioInputJson();
 	afx_msg void OnBnClickedRadioInputNone();
