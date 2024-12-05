@@ -19,6 +19,8 @@ public:
 	enum { IDD = IDD_XSLT3DLG };
 #endif
 
+	CStringW ShowOpenFileDlg(CStringW filetypes);
+
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV-Unterstützung
 
@@ -27,6 +29,8 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	CString m_xslt30file_selected;
+	virtual BOOL OnInitDialog();
+
 	afx_msg void OnBnClickedBtnXslt3fileselect();
 	int m_input_type;
 	afx_msg void OnBnClickedRadioInputXml();

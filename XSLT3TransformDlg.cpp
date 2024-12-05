@@ -46,9 +46,22 @@ HWND XSLT3TransformDlg::getCurrentHScintilla(int which) {
 	return (which == 0) ? nppData._scintillaMainHandle : nppData._scintillaSecondHandle;
 }
 
+BOOL XSLT3TransformDlg::OnInitDialog() {
+	CDialog::OnInitDialog();
+
+	CRect myRect;
+	GetWindowRect(&myRect);
+
+	MoveWindow(myRect.left + 100, myRect.top + 100, myRect.Width(), myRect.Height());
+
+	return TRUE;  // return TRUE unless you set the focus to a control
+	// EXCEPTION: OCX Property Pages should return FALSE
+}
+
 void XSLT3TransformDlg::OnBnClickedBtnXslt3fileselect()
 {
-	// TODO: Fügen Sie hier Ihren Handlercode für Benachrichtigungen des Steuerelements ein.
+	CStringW ret = ShowOpenFileDlg("XML/XSL Files|*.xml;*.xsl|JSON Files|*.json|All files|*.*|");
+	if (ret.GetLength()) GetDlgItem(IDC_XSLT3FILE_EDIT)->SetWindowText(ret);
 }
 
 
@@ -91,3 +104,13 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 
 	::SendMessage(hCurrentEditView, SCI_GETTEXT, currentLength + sizeof(char), reinterpret_cast<LPARAM>(data));
 }
+
+CStringW XSLT3TransformDlg::ShowOpenFileDlg(CStringW filetypes) {
+	CFileDialog dlg(TRUE, NULL, NULL, NULL, filetypes);
+	INT_PTR ret = dlg.DoModal();
+	if (ret == IDOK) {
+		return dlg.GetPathName();
+	}
+	return "";
+}
+
