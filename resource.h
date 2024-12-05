@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
-// Microsoft Visual C++ generated include file.
-// Used by XMLTools.rc
+// Von Microsoft Visual C++ generierte Includedatei.
+// Verwendet durch XMLTools.rc
 //
 #define IDD_INPUTDLG                    2000
 #define IDC_STATIC_CAPTION              2000
@@ -101,14 +101,22 @@
 #define IDI_FIRST_DM                    2056
 #define IDI_LAST                        2057
 #define IDI_LAST_DM                     2058
+#define IDC_XSLT3FILE_EDIT              2058
 #define IDI_LINEARIZE                   2059
+#define IDC_BTN_XSLT3FILESELECT         2059
 #define IDI_LINEARIZE_DM                2060
+#define IDC_GROUP_XSLT3_INPUTTYPE       2060
 #define IDI_NEXT                        2061
+#define IDC_RADIO_INPUT_XML             2061
 #define IDI_NEXT_DM                     2062
+#define IDC_RADIO_INPUT_JSON            2062
 #define IDI_OPTIONS                     2063
+#define IDC_RADIO_INPUT_NONE            2063
 #define IDI_OPTIONS_DM                  2064
 #define IDI_PRETTYPRINT                 2065
+#define IDC_STATIC_XSLT3_INSTRCT        2065
 #define IDI_PRETTYPRINT_DM              2066
+#define IDC_BTN_XSLT3_TRANSFORM         2066
 #define IDI_PRETTYPRINTINDENTATTR       2067
 #define IDI_PRETTYPRINTINDENTATTR_DM    2068
 #define IDI_PRETTYPRINTINDENTONLY       2069
@@ -124,14 +132,15 @@
 #define IDI_VALIDATEXML_DM              2078
 #define IDI_XSLTRANSFORM                2079
 #define IDI_XSLTRANSFORM_DM             2080
+#define IDD_XSLT3DLG                    2081
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        2081
+#define _APS_NEXT_RESOURCE_VALUE        2083
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         2057
+#define _APS_NEXT_CONTROL_VALUE         2067
 #define _APS_NEXT_SYMED_VALUE           2000
 #endif
 #endif

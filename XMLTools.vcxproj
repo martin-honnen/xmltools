@@ -363,6 +363,7 @@
     <ClCompile Include="MessageDlg.cpp" />
     <ClCompile Include="SelectFileDlg.cpp" />
     <ClCompile Include="XPathEvalDlg.cpp" />
+    <ClCompile Include="XSLT3TransformDlg.cpp" />
     <ClCompile Include="XSLTransformDlg.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -396,6 +397,7 @@
     <ClInclude Include="MessageDlg.h" />
     <ClInclude Include="SelectFileDlg.h" />
     <ClInclude Include="XmlWrapperInterface.h" />
+    <ClInclude Include="XSLT3TransformDlg.h" />
     <ClInclude Include="XSLTransformDlg.h" />
     <ClInclude Include="XpathEvalDlg.h" />
   </ItemGroup>
