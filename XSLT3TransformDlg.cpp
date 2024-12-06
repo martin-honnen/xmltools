@@ -112,37 +112,76 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 	::SendMessage(hCurrentEditView, SCI_GETTEXT, currentLength + sizeof(char), reinterpret_cast<LPARAM>(data));
 
 	auto xslt30Processor = saxoncHelper->getXslt30Processor();
-	auto xsltExecutable = xslt30Processor->compileFromString(data, "utf-8");
+
+	XsltExecutable* xsltExecutable = nullptr;
+
+	try {
+		xsltExecutable = xslt30Processor->compileFromString(data, "utf-8");
+	}
+	catch (SaxonApiException ex) {
+		std::string msg = ex.getMessage();
+		std::wstring wmsg = std::wstring(msg.begin(), msg.end());
+		displayXMLError(wmsg);
+		return;
+	}
 
 	if (m_input_type == 0) {
 		std::wstring utf16_str = m_xslt30file_selected.GetString();
 		std::string utf8_str = utf16_to_utf8(utf16_str);
 		const char* utf8_cstr = utf8_str.c_str();
 
-		auto xdmNode = saxoncHelper->getSaxonProcessor()->parseXmlFromFile(utf8_cstr);
+		try {
+			auto xdmNode = saxoncHelper->getSaxonProcessor()->parseXmlFromFile(utf8_cstr);
+			try {
+				const char* result = xsltExecutable->transformToString(xdmNode);
 
-		const char* result = xsltExecutable->transformToString(xdmNode);
+				::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
+				::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+			}
+			catch (SaxonApiException ex) {
+				std::string msg = ex.getMessage();
+				std::wstring wmsg = std::wstring(msg.begin(), msg.end());
+				displayXMLError(wmsg);
+			}
+		}
+		catch (SaxonApiException ex) {
+			std::string msg = ex.getMessage();
+			std::wstring wmsg = std::wstring(msg.begin(), msg.end());
+			displayXMLError(wmsg);
+		}
 
-		::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
-		::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
 	}
 	else if (m_input_type == 1) {
 		std::wstring utf16_str = m_xslt30file_selected.GetString();
 		std::string utf8_str = utf16_to_utf8(utf16_str);
 		const char* utf8_cstr = utf8_str.c_str();
 
-		XdmValue* xdmValue = saxoncHelper->getSaxonProcessor()->parseJsonFromFile(utf8_cstr);
+		try {
+			XdmValue* xdmValue = saxoncHelper->getSaxonProcessor()->parseJsonFromFile(utf8_cstr);
 
-		xsltExecutable->setInitialMatchSelection(xdmValue);
+			try {
+				xsltExecutable->setInitialMatchSelection(xdmValue);
 
-		XdmItem* xdmItem = xdmValue->getHead();
+				XdmItem* xdmItem = xdmValue->getHead();
 
-		xsltExecutable->setGlobalContextItem(xdmItem);
+				xsltExecutable->setGlobalContextItem(xdmItem);
 
-		const char* result = xsltExecutable->applyTemplatesReturningString();
+				const char* result = xsltExecutable->applyTemplatesReturningString();
 
-		::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
-		::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+				::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
+				::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+			}
+			catch (SaxonApiException ex) {
+				std::string msg = ex.getMessage();
+				std::wstring wmsg = std::wstring(msg.begin(), msg.end());
+				displayXMLError(wmsg);
+			}
+		}
+		catch (SaxonApiException ex) {
+			std::string msg = ex.getMessage();
+			std::wstring wmsg = std::wstring(msg.begin(), msg.end());
+			displayXMLError(wmsg);
+		}
 	}
 	else if (m_input_type == 2) {
 		std::wstring utf16_str = m_xslt30file_selected.GetString();
@@ -151,10 +190,17 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 
 		xsltExecutable->setcwd(utf8_cstr);
 
-		const char* result = xsltExecutable->callTemplateReturningString();
+		try {
+			const char* result = xsltExecutable->callTemplateReturningString();
 
-		::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
-		::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+			::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
+			::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+		}
+		catch (SaxonApiException ex) {
+			std::string msg = ex.getMessage();
+			std::wstring wmsg = std::wstring(msg.begin(), msg.end());
+			displayXMLError(wmsg);
+		}
 	}
 	delete[] data;
 	delete xsltExecutable;
