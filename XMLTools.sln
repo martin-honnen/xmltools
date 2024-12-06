@@ -24,6 +24,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "StringXml", "StringXmlLib\S
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "StringXmlTests", "StringXmlLib\StringXmlTests\StringXmlTests.vcxproj", "{A3F154D3-1E5D-429D-B666-F1E7E47B7BE7}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SaxonCHEHelper", "SaxonCHEHelper\SaxonCHEHelper.vcxproj", "{4DB8958A-2F94-4448-AA89-53DA05B32341}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -96,6 +98,14 @@ Global
 		{A3F154D3-1E5D-429D-B666-F1E7E47B7BE7}.Release|Win32.Build.0 = Release|Win32
 		{A3F154D3-1E5D-429D-B666-F1E7E47B7BE7}.Release|x64.ActiveCfg = Release|x64
 		{A3F154D3-1E5D-429D-B666-F1E7E47B7BE7}.Release|x64.Build.0 = Release|x64
+		{4DB8958A-2F94-4448-AA89-53DA05B32341}.Debug|Win32.ActiveCfg = Debug|Win32
+		{4DB8958A-2F94-4448-AA89-53DA05B32341}.Debug|Win32.Build.0 = Debug|Win32
+		{4DB8958A-2F94-4448-AA89-53DA05B32341}.Debug|x64.ActiveCfg = Debug|x64
+		{4DB8958A-2F94-4448-AA89-53DA05B32341}.Debug|x64.Build.0 = Debug|x64
+		{4DB8958A-2F94-4448-AA89-53DA05B32341}.Release|Win32.ActiveCfg = Release|Win32
+		{4DB8958A-2F94-4448-AA89-53DA05B32341}.Release|Win32.Build.0 = Release|Win32
+		{4DB8958A-2F94-4448-AA89-53DA05B32341}.Release|x64.ActiveCfg = Release|x64
+		{4DB8958A-2F94-4448-AA89-53DA05B32341}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
