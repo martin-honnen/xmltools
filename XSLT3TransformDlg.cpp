@@ -6,7 +6,14 @@
 #include "XSLT3TransformDlg.h"
 #include "Report.h"
 #include "menuCmdID.h"
+#include <string>
+#include <codecvt>
+#include <locale>
 
+std::string utf16_to_utf8(const std::wstring& utf16_str) {
+	std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
+	return converter.to_bytes(utf16_str);
+}
 // XSLT3TransformDlg-Dialog
 
 IMPLEMENT_DYNAMIC(XSLT3TransformDlg, CDialog)
@@ -87,8 +94,8 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 {
 	this->UpdateData();
 
-	if (this->m_xslt30file_selected.GetLength() <= 0) {
-		Report::_printf_err(L"Cannot continue, missing parameters. Please select a file.");
+	if (this->m_xslt30file_selected.GetLength() <= 0  && m_input_type != 2) {
+		Report::_printf_err(L"Cannot continue, missing parameters. Please select a file or set input type to None.");
 		return;
 	}
 
@@ -103,6 +110,31 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 	memset(data, '\0', currentLength + sizeof(char));
 
 	::SendMessage(hCurrentEditView, SCI_GETTEXT, currentLength + sizeof(char), reinterpret_cast<LPARAM>(data));
+
+	auto xslt30Processor = saxoncHelper->getXslt30Processor();
+	auto xsltExecutable = xslt30Processor->compileFromString(data, "utf-8");
+
+	if (m_input_type == 0) {
+		std::wstring utf16_str = m_xslt30file_selected.GetString();
+		std::string utf8_str = utf16_to_utf8(utf16_str);
+		const char* utf8_cstr = utf8_str.c_str();
+
+		auto xdmNode = saxoncHelper->getSaxonProcessor()->parseXmlFromFile(utf8_cstr);
+		const char* result = xsltExecutable->transformToString(xdmNode);
+		::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
+		::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+	}
+	else if (m_input_type == 1) {
+	}
+	else if (m_input_type == 2) {
+		//xsltExecutable->setcwd(m_xslt30file_selected);
+		const char* result = xsltExecutable->callTemplateReturningString();
+		::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
+		::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+	}
+	delete[] data;
+	delete xsltExecutable;
+
 }
 
 CStringW XSLT3TransformDlg::ShowOpenFileDlg(CStringW filetypes) {
@@ -113,4 +145,5 @@ CStringW XSLT3TransformDlg::ShowOpenFileDlg(CStringW filetypes) {
 	}
 	return "";
 }
+
 
