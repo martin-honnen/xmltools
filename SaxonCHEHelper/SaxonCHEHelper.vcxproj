@@ -37,6 +37,7 @@
     <ClInclude Include="Saxon.C.API\XQueryProcessor.h" />
     <ClInclude Include="Saxon.C.API\Xslt30Processor.h" />
     <ClInclude Include="Saxon.C.API\XsltExecutable.h" />
+    <ClInclude Include="SaxonCHelper.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Saxon.C.API\DocumentBuilder.cpp" />
@@ -57,6 +58,7 @@
     <ClCompile Include="Saxon.C.API\XQueryProcessor.cpp" />
     <ClCompile Include="Saxon.C.API\Xslt30Processor.cpp" />
     <ClCompile Include="Saxon.C.API\XsltExecutable.cpp" />
+    <ClCompile Include="SaxonCHelper.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
