@@ -120,15 +120,39 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 		const char* utf8_cstr = utf8_str.c_str();
 
 		auto xdmNode = saxoncHelper->getSaxonProcessor()->parseXmlFromFile(utf8_cstr);
+
 		const char* result = xsltExecutable->transformToString(xdmNode);
+
 		::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
 		::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
 	}
 	else if (m_input_type == 1) {
+		std::wstring utf16_str = m_xslt30file_selected.GetString();
+		std::string utf8_str = utf16_to_utf8(utf16_str);
+		const char* utf8_cstr = utf8_str.c_str();
+
+		XdmValue* xdmValue = saxoncHelper->getSaxonProcessor()->parseJsonFromFile(utf8_cstr);
+
+		xsltExecutable->setInitialMatchSelection(xdmValue);
+
+		XdmItem* xdmItem = xdmValue->getHead();
+
+		xsltExecutable->setGlobalContextItem(xdmItem);
+
+		const char* result = xsltExecutable->applyTemplatesReturningString();
+
+		::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
+		::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
 	}
 	else if (m_input_type == 2) {
-		//xsltExecutable->setcwd(m_xslt30file_selected);
+		std::wstring utf16_str = m_xslt30file_selected.GetString();
+		std::string utf8_str = utf16_to_utf8(utf16_str);
+		const char* utf8_cstr = utf8_str.c_str();
+
+		xsltExecutable->setcwd(utf8_cstr);
+
 		const char* result = xsltExecutable->callTemplateReturningString();
+
 		::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
 		::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
 	}
