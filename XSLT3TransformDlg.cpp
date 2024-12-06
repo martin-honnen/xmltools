@@ -14,6 +14,22 @@ std::string utf16_to_utf8(const std::wstring& utf16_str) {
 	std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
 	return converter.to_bytes(utf16_str);
 }
+
+std::string filePathToUrl(const std::wstring& filePath) {
+	std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
+	std::string utf8Path = converter.to_bytes(filePath);
+
+	std::string url = "file:///";
+	for (char c : utf8Path) {
+		if (c == '\\') {
+			url += '/';
+		}
+		else {
+			url += c;
+		}
+	}
+	return url;
+}
 // XSLT3TransformDlg-Dialog
 
 IMPLEMENT_DYNAMIC(XSLT3TransformDlg, CDialog)
@@ -99,6 +115,8 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 		return;
 	}
 
+	std::string fileURI = filePathToUrl(m_xslt30file_selected.GetString());
+
 	int currentEdit;
 	::SendMessage(nppData._nppHandle, NPPM_GETCURRENTSCINTILLA, 0, (LPARAM)&currentEdit);
 	HWND hCurrentEditView = getCurrentHScintilla(currentEdit);
@@ -116,6 +134,7 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 	XsltExecutable* xsltExecutable = nullptr;
 
 	try {
+		//xsltExecutable
 		xsltExecutable = xslt30Processor->compileFromString(data, "utf-8");
 	}
 	catch (SaxonApiException ex) {
@@ -131,7 +150,9 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 		const char* utf8_cstr = utf8_str.c_str();
 
 		try {
-			auto xdmNode = saxoncHelper->getSaxonProcessor()->parseXmlFromFile(utf8_cstr);
+			DocumentBuilder* docBuilder = saxoncHelper->getSaxonProcessor()->newDocumentBuilder();
+			docBuilder->setBaseUri(filePathToUrl(utf16_str).c_str());
+			auto xdmNode = docBuilder->parseXmlFromFile(utf8_cstr);
 			try {
 				const char* result = xsltExecutable->transformToString(xdmNode);
 
