@@ -18,6 +18,9 @@
 #include "Config.h"
 #include "Debug.h"
 #include <string>
+#include "SaxonCHEHelper/SaxonCHelper.h"
+
+extern SaxonCHelper* saxoncHelper;
 
 //---------------------------------------------------------------------------
 

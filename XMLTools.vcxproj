@@ -233,7 +233,7 @@
       <Optimization>MaxSpeed</Optimization>
       <PrecompiledHeader>
       </PrecompiledHeader>
-      <AdditionalIncludeDirectories>$(SolutionDir)QuickXmlLib\QuickXml\src;$(SolutionDir)SimpleXmlLib\SimpleXml\src;$(SolutionDir)StringXmlLib\StringXml\src</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)QuickXmlLib\QuickXml\src;$(SolutionDir)SimpleXmlLib\SimpleXml\src;$(SolutionDir)StringXmlLib\StringXml\src;$(SolutionDir)SaxonCHEHelper\libs\win;$(SolutionDir)SaxonCHEHelper\Saxon.C.API\graalvm;$(SolutionDir)SaxonCHEHelper\Saxon.C.API</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <LanguageStandard>stdcpp17</LanguageStandard>
@@ -294,7 +294,7 @@
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <ExpandAttributedSource>false</ExpandAttributedSource>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(SolutionDir)QuickXmlLib\QuickXml\src;$(SolutionDir)SimpleXmlLib\SimpleXml\src;$(SolutionDir)StringXmlLib\StringXml\src</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)QuickXmlLib\QuickXml\src;$(SolutionDir)SimpleXmlLib\SimpleXml\src;$(SolutionDir)StringXmlLib\StringXml\src;$(SolutionDir)SaxonCHEHelper\libs\win;$(SolutionDir)SaxonCHEHelper\Saxon.C.API\graalvm;$(SolutionDir)SaxonCHEHelper\Saxon.C.API</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
@@ -409,6 +409,9 @@
   <ItemGroup>
     <ProjectReference Include="QuickXmlLib\QuickXml\QuickXml.vcxproj">
       <Project>{729df6d2-7831-4608-8afb-d4fce5872a88}</Project>
+    </ProjectReference>
+    <ProjectReference Include="SaxonCHEHelper\SaxonCHEHelper.vcxproj">
+      <Project>{4db8958a-2f94-4448-aa89-53da05b32341}</Project>
     </ProjectReference>
     <ProjectReference Include="SimpleXmlLib\SimpleXml\SimpleXml.vcxproj">
       <Project>{c7cf5da7-16d1-4e03-936a-b71cac37d26c}</Project>
