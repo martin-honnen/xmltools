@@ -38,6 +38,7 @@ XSLT3TransformDlg::XSLT3TransformDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(IDD_XSLT3DLG, pParent)
 	, m_xslt30file_selected(_T(""))
 	, m_input_type(0)
+	, m_input_type2(0)
 {
 
 }
@@ -51,6 +52,7 @@ void XSLT3TransformDlg::DoDataExchange(CDataExchange* pDX)
 	CDialog::DoDataExchange(pDX);
 	DDX_Text(pDX, IDC_XSLT3FILE_EDIT, m_xslt30file_selected);
 	//DDX_Text(pDX, IDC_RADIO_INPUT_XML, m_input_type);
+	DDX_Radio(pDX, IDC_RADIO_INPUT_XML, m_input_type2);
 }
 
 
@@ -77,6 +79,8 @@ BOOL XSLT3TransformDlg::OnInitDialog() {
 
 	MoveWindow(myRect.left + 100, myRect.top + 100, myRect.Width(), myRect.Height());
 
+	UpdateData(FALSE);
+
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// EXCEPTION: OCX Property Pages should return FALSE
 }
@@ -90,19 +94,24 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3fileselect()
 
 void XSLT3TransformDlg::OnBnClickedRadioInputXml()
 {
-	m_input_type = 0;
+	//m_input_type = 0;
+	UpdateData(TRUE);
 }
 
 
 void XSLT3TransformDlg::OnBnClickedRadioInputJson()
 {
-	m_input_type = 1;
+	//m_input_type = 1;
+	UpdateData(TRUE);
+
 }
 
 
 void XSLT3TransformDlg::OnBnClickedRadioInputNone()
 {
-	m_input_type = 2;
+	//m_input_type = 2;
+	UpdateData(TRUE);
+
 }
 
 
@@ -110,14 +119,26 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 {
 	this->UpdateData();
 
-	if (this->m_xslt30file_selected.GetLength() <= 0  && m_input_type != 2) {
-		Report::_printf_err(L"Cannot continue, missing parameters. Please select a file or set input type to None.");
+	int msg = NPPM_GETFULLCURRENTPATH;
+
+	int currentEdit;
+	TCHAR path[MAX_PATH];
+
+	// A message to Notepad++ to get a multibyte string (if ANSI mode) or a wide char string (if Unicode mode)
+	::SendMessage(nppData._nppHandle, msg, 0, (LPARAM)path);
+
+	if (m_xslt30file_selected.GetLength() <= 0  && m_input_type2 != 2) {
+		Report::_printf_err(L"Cannot continue, missing parameters. Please select an input file or set input type to None.");
 		return;
 	}
 
+	//if (path == L".xsl" && (m_input_type == 0 || m_input_type == 1)) {
+	//	Report::_printf_err(L"Cannot continue, missing parameters. Please select an input file or set input type to None.");
+	//	return;
+	//}
+
 	std::string fileURI = filePathToUrl(m_xslt30file_selected.GetString());
 
-	int currentEdit;
 	::SendMessage(nppData._nppHandle, NPPM_GETCURRENTSCINTILLA, 0, (LPARAM)&currentEdit);
 	HWND hCurrentEditView = getCurrentHScintilla(currentEdit);
 
@@ -130,6 +151,12 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 	::SendMessage(hCurrentEditView, SCI_GETTEXT, currentLength + sizeof(char), reinterpret_cast<LPARAM>(data));
 
 	auto xslt30Processor = saxoncHelper->getXslt30Processor();
+
+	std::wstring utf16_str = path;
+	std::string utf8_str = utf16_to_utf8(utf16_str);
+	utf8_str = utf8_str.substr(0, utf8_str.find_last_of('\\'));
+	const char* utf8_cstr = utf8_str.c_str();
+	xslt30Processor->setcwd(utf8_cstr);
 
 	XsltExecutable* xsltExecutable = nullptr;
 
@@ -144,7 +171,7 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 		return;
 	}
 
-	if (m_input_type == 0) {
+	if (m_input_type2 == 0) {
 		std::wstring utf16_str = m_xslt30file_selected.GetString();
 		std::string utf8_str = utf16_to_utf8(utf16_str);
 		const char* utf8_cstr = utf8_str.c_str();
@@ -172,8 +199,8 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 		}
 
 	}
-	else if (m_input_type == 1) {
-		std::wstring utf16_str = m_xslt30file_selected.GetString();
+	else if (m_input_type2 == 1) {
+		std::wstring utf16_str = m_xslt30file_selected.Left(m_xslt30file_selected.ReverseFind(L'/'));
 		std::string utf8_str = utf16_to_utf8(utf16_str);
 		const char* utf8_cstr = utf8_str.c_str();
 
@@ -204,7 +231,7 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 			displayXMLError(wmsg);
 		}
 	}
-	else if (m_input_type == 2) {
+	else if (m_input_type2 == 2) {
 		std::wstring utf16_str = m_xslt30file_selected.GetString();
 		std::string utf8_str = utf16_to_utf8(utf16_str);
 		const char* utf8_cstr = utf8_str.c_str();

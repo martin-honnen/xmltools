@@ -40,4 +40,5 @@ public:
 	afx_msg void OnBnClickedRadioInputJson();
 	afx_msg void OnBnClickedRadioInputNone();
 	afx_msg void OnBnClickedBtnXslt3Transform();
+	int m_input_type2;
 };
