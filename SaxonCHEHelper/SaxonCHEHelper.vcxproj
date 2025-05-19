@@ -19,45 +19,12 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Saxon.C.API\DocumentBuilder.h" />
-    <ClInclude Include="Saxon.C.API\SaxonApiException.h" />
-    <ClInclude Include="Saxon.C.API\SaxonCGlue.h" />
-    <ClInclude Include="Saxon.C.API\SaxonCProcessor.h" />
-    <ClInclude Include="Saxon.C.API\SaxonCXPath.h" />
-    <ClInclude Include="Saxon.C.API\SaxonProcessor.h" />
-    <ClInclude Include="Saxon.C.API\SchemaValidator.h" />
-    <ClInclude Include="Saxon.C.API\XdmArray.h" />
-    <ClInclude Include="Saxon.C.API\XdmAtomicValue.h" />
-    <ClInclude Include="Saxon.C.API\XdmFunctionItem.h" />
-    <ClInclude Include="Saxon.C.API\XdmItem.h" />
-    <ClInclude Include="Saxon.C.API\XdmMap.h" />
-    <ClInclude Include="Saxon.C.API\XdmNode.h" />
-    <ClInclude Include="Saxon.C.API\XdmValue.h" />
-    <ClInclude Include="Saxon.C.API\XPathProcessor.h" />
-    <ClInclude Include="Saxon.C.API\XQueryProcessor.h" />
-    <ClInclude Include="Saxon.C.API\Xslt30Processor.h" />
-    <ClInclude Include="Saxon.C.API\XsltExecutable.h" />
+    <ClInclude Include="include\graal_isolate.h" />
+    <ClInclude Include="include\saxonc-core-he.h" />
+    <ClInclude Include="include\saxonc_export.h" />
     <ClInclude Include="SaxonCHelper.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Saxon.C.API\DocumentBuilder.cpp" />
-    <ClCompile Include="Saxon.C.API\SaxonApiException.cpp" />
-    <ClCompile Include="Saxon.C.API\SaxonCGlue.c" />
-    <ClCompile Include="Saxon.C.API\SaxonCProcessor.c" />
-    <ClCompile Include="Saxon.C.API\SaxonCXPath.c" />
-    <ClCompile Include="Saxon.C.API\SaxonProcessor.cpp" />
-    <ClCompile Include="Saxon.C.API\SchemaValidator.cpp" />
-    <ClCompile Include="Saxon.C.API\XdmArray.cpp" />
-    <ClCompile Include="Saxon.C.API\XdmAtomicValue.cpp" />
-    <ClCompile Include="Saxon.C.API\XdmFunctionItem.cpp" />
-    <ClCompile Include="Saxon.C.API\XdmItem.cpp" />
-    <ClCompile Include="Saxon.C.API\XdmMap.cpp" />
-    <ClCompile Include="Saxon.C.API\XdmNode.cpp" />
-    <ClCompile Include="Saxon.C.API\XdmValue.cpp" />
-    <ClCompile Include="Saxon.C.API\XPathProcessor.cpp" />
-    <ClCompile Include="Saxon.C.API\XQueryProcessor.cpp" />
-    <ClCompile Include="Saxon.C.API\Xslt30Processor.cpp" />
-    <ClCompile Include="Saxon.C.API\XsltExecutable.cpp" />
     <ClCompile Include="SaxonCHelper.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
@@ -155,7 +122,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)libs\win;$(ProjectDir)Saxon.C.API\graalvm;$(ProjectDir)Saxon.C.API;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/wd4996 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
@@ -164,7 +131,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <Lib>
-      <AdditionalDependencies>$(ProjectDir)libs\win\libsaxon-hec-12.5.0.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(ProjectDir)lib\saxonc-he.lib;$(ProjectDir)lib\saxonc-core-he.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -178,7 +145,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)libs\win;$(ProjectDir)Saxon.C.API\graalvm;$(ProjectDir)Saxon.C.API;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/wd4996 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
@@ -189,7 +156,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <Lib>
-      <AdditionalDependencies>$(ProjectDir)libs\win\libsaxon-hec-12.5.0.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(ProjectDir)lib\saxonc-he.lib;$(ProjectDir)lib\saxonc-core-he.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

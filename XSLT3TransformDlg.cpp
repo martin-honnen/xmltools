@@ -185,12 +185,15 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 
 				::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
 				::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+
+				delete result;
 			}
 			catch (SaxonApiException ex) {
 				std::string msg = ex.getMessage();
 				std::wstring wmsg = std::wstring(msg.begin(), msg.end());
 				displayXMLError(wmsg);
 			}
+			delete docBuilder;
 		}
 		catch (SaxonApiException ex) {
 			std::string msg = ex.getMessage();
@@ -200,7 +203,7 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 
 	}
 	else if (m_input_type2 == 1) {
-		std::wstring utf16_str = m_xslt30file_selected.Left(m_xslt30file_selected.ReverseFind(L'/'));
+		std::wstring utf16_str = m_xslt30file_selected.GetString();//.Left(m_xslt30file_selected.ReverseFind(L'/'));
 		std::string utf8_str = utf16_to_utf8(utf16_str);
 		const char* utf8_cstr = utf8_str.c_str();
 
@@ -218,12 +221,17 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 
 				::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
 				::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+
+				delete result;
+				delete xdmItem;
 			}
 			catch (SaxonApiException ex) {
 				std::string msg = ex.getMessage();
 				std::wstring wmsg = std::wstring(msg.begin(), msg.end());
 				displayXMLError(wmsg);
 			}
+
+			delete xdmValue;
 		}
 		catch (SaxonApiException ex) {
 			std::string msg = ex.getMessage();
@@ -243,6 +251,8 @@ void XSLT3TransformDlg::OnBnClickedBtnXslt3Transform()
 
 			::SendMessage(nppData._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);
 			::SendMessage(hCurrentEditView, SCI_SETTEXT, 0, reinterpret_cast<LPARAM>(result));
+
+			delete result;
 		}
 		catch (SaxonApiException ex) {
 			std::string msg = ex.getMessage();

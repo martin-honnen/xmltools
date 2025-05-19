@@ -1,4 +1,4 @@
-README document for SaxonC-HE 12.5.0:
+README document for SaxonC-HE 12.7.0:
 
 SaxonC-HE is a compiled variant of Saxon from the Java
 platform to the C/C++ platform using GraalVM native-image.

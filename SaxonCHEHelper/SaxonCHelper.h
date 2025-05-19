@@ -1,6 +1,6 @@
 #pragma once
 
-#include "XdmItem.h"
+#include "saxonc/XdmItem.h"
 class SaxonCHelper
 {
 public:
