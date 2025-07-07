@@ -33,6 +33,7 @@
 #  define SAXONC_DEPRECATED_NO_EXPORT SAXONC_NO_EXPORT SAXONC_DEPRECATED
 #endif
 
+/* NOLINTNEXTLINE(readability-avoid-unconditional-preprocessor-if) */
 #if 0 /* DEFINE_NO_DEPRECATED */
 #  ifndef SAXONC_NO_DEPRECATED
 #    define SAXONC_NO_DEPRECATED

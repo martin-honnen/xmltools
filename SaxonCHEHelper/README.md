@@ -1,10 +1,10 @@
-README document for SaxonC-HE 12.7.0:
+README document for SaxonC-HE 12.8.0:
 
 SaxonC-HE is a compiled variant of Saxon from the Java
 platform to the C/C++ platform using GraalVM native-image.
 
 SaxonC-HE provides processing in XSLT 3.0, XQuery 3.1 and
-XPath 3.1, and Schema validation 1.0/1.1.
+XPath 3.1.
 
 This is a library with APIs for C, C++, PHP, and Python. The main
 classes in the SaxonC C++ API are as follows: SaxonProcessor, Xslt30Processor,
